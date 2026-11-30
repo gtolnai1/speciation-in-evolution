@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>How new species arise | Biology practice</title>
+<style>
+:root{--ink:#172e29;--muted:#455e53;--paper:#fff;--page:#f3f7f0;--line:#cad9cc;--accent:#155a45;--wash:#e2f1e7;--gold:#f5dd9d;--bad:#8a3027;--badwash:#fff0eb;--focus:#82571b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:700;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.65rem,7vw,4.8rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.8rem,4vw,2.65rem);letter-spacing:-.035em}
+p+p{margin-top:.6rem}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.wrap{width:min(100% - 2rem,58rem);margin-inline:auto}
+.hero{background:#143e32;color:#fff;border-bottom:6px solid #bbd5b9;padding:clamp(2.2rem,7vw,4.6rem) 0 2.4rem}
+.hero p{max-width:50ch;color:#e3eee5;margin-top:1rem}
+.hero .course{color:#f5dd9d;margin:0 0 .9rem;font-size:.83rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:1.25rem 2.5rem}
+nav a{border:1px solid var(--line);background:var(--paper);text-decoration:none;border-radius:2rem;padding:.46rem .82rem;font-weight:650}
+nav a:hover{background:var(--wash)}
+section{scroll-margin-block-start:1rem;margin-bottom:2.6rem}
+.section-head{border-left:.32rem solid #699b7e;padding-inline-start:.85rem;margin-bottom:1rem}
+.section-head p{color:var(--muted);margin-top:.35rem}
+.q,.evidence{border:1px solid var(--line);border-radius:.85rem;padding:clamp(.85rem,3vw,1.4rem);margin:0 0 .85rem;background:var(--paper);min-width:0}
+.q legend{float:left;width:100%;padding:0;font-weight:690;margin-bottom:.68rem}
+.q .controls{clear:both}
+.num{font-variant-numeric:tabular-nums;color:var(--accent);margin-right:.5rem}
+.answer-label{display:flex;gap:.65rem;align-items:flex-start;min-height:2.7rem;padding:.55rem .68rem;border-radius:.44rem;border:1px solid var(--line);margin-bottom:.35rem;cursor:pointer}
+.answer-label:hover{background:#f1f7f3}
+.answer-label:has(:checked){background:var(--wash);border-color:#64927b}
+input[type="radio"]{accent-color:var(--accent);width:1.04rem;height:1.04rem;margin:.22rem 0 0;flex:none}
+input[type="text"],select{width:100%;min-height:2.8rem;background:#fff;color:var(--ink);border:1px solid #799286;border-radius:.38rem;padding:.5rem .6rem;font:inherit}
+input[type="text"]{max-width:32rem}
+.subrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.5rem 1rem;margin-bottom:.55rem}
+.subrow label{font-weight:600}
+.sequence-list{margin:.1rem 0 .85rem;padding-inline-start:1.55rem}
+.sequence-list li{padding-inline-start:.2rem;margin-bottom:.26rem}
+.feedback,.solution{padding:.55rem .75rem;margin-top:.65rem;border-radius:.35rem}
+.feedback[data-result="right"]{background:var(--wash);color:var(--accent)}
+.feedback[data-result="wrong"]{background:var(--badwash);color:var(--bad)}
+.feedback[data-result="blank"],.solution{background:#f5f2e6;color:#483c20}
+.controls [data-result="right"]{border-color:var(--accent)}
+.controls [data-result="wrong"]{border-color:var(--bad)}
+.evidence{background:#e9f2ea}
+.evidence figcaption{font-weight:750;margin-bottom:.55rem}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.95rem}
+th,td{padding:.45rem .55rem;border-bottom:1px solid #b7cbbd;vertical-align:top}
+thead th{background:#d5e7da}
+.evidence p{margin-top:.6rem}
+.map{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:.45rem;text-align:center;margin:.5rem 0}
+.map span{display:grid;place-content:center;padding:.4rem;border-radius:.36rem;background:#d2e6d6;font-weight:700}
+.map .river{background:#d4e9f3;color:#20465d}
+.actions{position:sticky;bottom:0;border-top:1px solid var(--line);background:#fff;z-index:2;padding:.65rem 0 calc(.65rem + env(safe-area-inset-bottom))}
+.action-inner,.buttons{display:flex;align-items:center;gap:.45rem .6rem;flex-wrap:wrap}
+.action-inner{justify-content:space-between}
+#status{color:var(--accent);font-weight:740;flex-basis:100%}
+button{min-height:2.75rem;border:1px solid var(--accent);border-radius:.45rem;background:#fff;color:var(--accent);font:inherit;font-weight:700;padding:.35rem .75rem;cursor:pointer}
+button[type="submit"]{background:var(--accent);color:#fff}
+button:hover{box-shadow:inset 0 0 0 1px currentColor}
+#review{font-weight:650}
+.hint{color:var(--muted);font-size:.91rem;margin-bottom:.55rem}
+noscript p{padding:1rem;background:var(--badwash);margin-bottom:2rem}
+html{scroll-padding-bottom:9rem}
+@media(max-width:540px){.subrow{grid-template-columns:1fr;gap:.15rem}.buttons{gap:.35rem}button{padding-inline:.52rem;font-size:.9rem}.wrap{width:calc(100% - 1.4rem)}}
+@media print{.actions,nav{display:none}.hero{background:#fff;color:#172e29;padding:1rem 0}.hero p,.hero .course{color:#172e29}.q,.evidence{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="course">Advanced-level Biology practice</p>
+    <h1>How new species arise</h1>
+    <p>Work through four sections on adaptation and speciation. Check your answers for a score, then open the solutions to review the reasoning.</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="Worksheet sections">
+    <a href="#adaptation">Adaptation</a>
+    <a href="#isolation">Isolation</a>
+    <a href="#radiation">Adaptive radiation</a>
+    <a href="#patterns">Evolutionary patterns</a>
+  </nav>
+  <noscript><p>Enable JavaScript in your browser to use the interactive worksheet.</p></noscript>
+  <form id="worksheet" hidden>
+    <section id="adaptation" aria-labelledby="adaptation-title">
+      <div class="section-head"><h2 id="adaptation-title">Adaptation and modification</h2><p>Distinguish inherited variation from direct effects of the environment.</p></div>
+      <div id="adaptation-start"></div>
+      <figure class="evidence">
+        <figcaption>Yarrow from two elevations</figcaption>
+        <table>
+          <thead><tr><th scope="col">Population origin</th><th scope="col">Mean height in its original habitat</th><th scope="col">Mean height when grown at the same coastal site</th></tr></thead>
+          <tbody><tr><th scope="row">Lower elevation</th><td>Taller</td><td>Remained taller</td></tr><tr><th scope="row">Higher elevation</th><td>Shorter</td><td>Remained shorter</td></tr></tbody>
+        </table>
+      </figure>
+      <div id="adaptation-study"></div>
+    </section>
+    <section id="isolation" aria-labelledby="isolation-title">
+      <div class="section-head"><h2 id="isolation-title">Isolation and speciation</h2><p>Work out where gene flow is reduced and when a new species may arise.</p></div>
+      <figure class="evidence">
+        <figcaption>A river separates a small group at the edge of a species’ range</figcaption>
+        <div class="map"><span>Main population</span><span class="river">New river</span><span>Small edge population</span></div>
+        <p>Before the river formed, individuals could move freely between these areas. Once the river formed, they could no longer cross.</p>
+      </figure>
+      <div id="isolation-tasks"></div>
+    </section>
+    <section id="radiation" aria-labelledby="radiation-title">
+      <div class="section-head"><h2 id="radiation-title">Adaptive radiation</h2><p>Connect colonisation, available resources and adaptation in Darwin’s finches.</p></div>
+      <div id="radiation-tasks"></div>
+    </section>
+    <section id="patterns" aria-labelledby="patterns-title">
+      <div class="section-head"><h2 id="patterns-title">Divergence and convergence</h2><p>Use anatomy, ancestry and ecological conditions to explain similarities and differences.</p></div>
+      <div id="patterns-tasks"></div>
+    </section>
+    <div class="actions">
+      <div class="action-inner">
+        <p id="status" role="status" aria-live="polite"></p>
+        <div class="buttons">
+          <button type="submit">Check answers</button>
+          <button id="solutions" type="button" aria-pressed="false">Show solutions</button>
+          <button id="restart" type="button">Start again</button>
+        </div>
+        <a id="review" href="#adaptation" hidden>Review first missed item</a>
+      </div>
+    </div>
+  </form>
+</main>
+<script>
+'use strict';
+
+const choose = (prompt, correct, distractors, explanation) =>
+  ({type: 'choice', prompt, correct, options: [correct, ...distractors], explanation});
+const truth = (prompt, correct, explanation) =>
+  ({type: 'choice', prompt, correct, options: ['True', 'False'], fixed: true, explanation});
+const term = (prompt, answers, explanation) =>
+  ({type: 'term', prompt, answers, explanation});
+const match = (prompt, pairs, distractors, explanation) =>
+  ({type: 'match', prompt, pairs, distractors, explanation});
+const sequence = (prompt, steps, explanation) =>
+  ({type: 'sequence', prompt, steps, explanation});
+
+const groups = {
+  'adaptation-start': [
+    choose('What provides new alleles on which natural selection can act?',
+      'Spontaneous changes in genetic material',
+      ['A direct change in an individual’s phenotype', 'Competition that favours existing alleles', 'The movement of existing alleles between populations'],
+      'Mutations create new alleles. Natural selection can change how common alleles are in a population.'),
+    truth('During adaptive evolution by natural selection, alleles associated with better adaptation to the local conditions can become more frequent over generations.',
+      'True', 'Individuals differ in their inherited traits. When those differences affect reproductive success, allele frequencies can change across generations.'),
+    choose('Yarrow height is a quantitative trait. How is its genetic component determined?',
+      'By the combined effects of many genes',
+      ['By one allele that fixes the height of every plant', 'By the age of the plant alone', 'By the altitude at which each plant germinates'],
+      'Many genes contribute to inherited variation in height. Growing conditions can also affect a plant’s final height.')
+  ],
+  'adaptation-study': [
+    choose('The difference in mean height persists when both yarrow populations grow at the same coastal site. What does this result support?',
+      'There is an inherited component to the height difference.',
+      ['Temperature at the original sites fully explains the difference.', 'All yarrow plants have the same alleles for height.', 'Every plant in the higher-elevation population is shorter than every plant in the lower-elevation population.'],
+      'Growing plants together reduces the effect of different growing conditions. The persistent difference in population means supports an inherited component.'),
+    term('Dandelions of the same genotype grow to different sizes in sunny and shady conditions. What is the term for this environmentally induced, non-inherited phenotypic change?',
+      ['Modification', 'Phenotypic modification', 'Environmental modification', 'Environmentally induced modification', 'Phenotypic plasticity', 'Plasticity'],
+      'The change in size is a modification of the phenotype. Phenotypic plasticity is the capacity of a genotype to produce different phenotypes in different environments.'),
+    match('Match each example to the mechanism or pattern it illustrates.', [
+      ['An orchid flower resembles a female insect in both appearance and scent.', 'Mimicry'],
+      ['A polar bear’s fur makes it hard for prey to see the bear against snow.', 'Camouflage'],
+      ['Genetically identical dandelions grow to different sizes under different light conditions.', 'Environmental modification']
+    ], ['Geographical isolation'], 'Orchid mimicry attracts male insects that can transfer pollen. Camouflage makes an animal harder to detect. A direct effect of light on dandelion size illustrates environmental modification.')
+  ],
+  'isolation-tasks': [
+    choose('What is the immediate genetic consequence when the river prevents movement between the two populations?',
+      'Gene flow between them stops.',
+      ['Their allele frequencies immediately become identical.', 'Individuals on opposite banks instantly become unable to breed with each other.', 'Mutation stops in the smaller population.'],
+      'Individuals can no longer move between the populations and pass on alleles across the river. Reproductive incompatibility may develop later.'),
+    term('What term describes a small population situated at the edge of the original species’ geographical range and isolated from its main populations?',
+      ['Peripatric population', 'Peripatric', 'Peripatric isolate'],
+      'A peripatric population is a geographically isolated population at the margin of the ancestral range.'),
+    match('Match each description to a term describing the populations’ geographical relationship.', [
+      ['The populations occupy separate ranges, with no movement of individuals between them.', 'Allopatric'],
+      ['The populations share part of their range and can occur in the same area.', 'Sympatric']
+    ], ['Peripatric'], 'Allopatric populations occupy separate geographical areas. Sympatry refers to occurrence in the same geographical area.'),
+    sequence('Put the stages of one possible route to speciation in order.', [
+      'A river divides a single interbreeding population.',
+      'Gene flow across the barrier stops.',
+      'Genetic differences accumulate over many generations.',
+      'After the barrier disappears, the groups meet but can no longer interbreed successfully.'
+    ], 'A geographical barrier first interrupts gene flow. Genetic divergence can eventually produce reproductive isolation that persists after contact is restored.'),
+    match('Match each case to the process that limits gene flow between the groups.', [
+      ['Two hedgehog populations share part of their range, but their breeding seasons differ after they emerge from hibernation at different times.', 'Different breeding times'],
+      ['Birds ignore the courtship display of the other group.', 'Different courtship behaviour'],
+      ['Two groups have different daily activity patterns and rarely encounter one another.', 'Ecological isolation through different activity patterns'],
+      ['A horse and a donkey produce a mule that survives but is sterile.', 'Hybrid sterility']
+    ], ['Hybrid inviability'], 'Differences in timing, activity or courtship can reduce opportunities for mating. Sterility prevents a surviving hybrid from passing on alleles to another generation.'),
+    choose('Two Eurasian bullfinch subspecies expanded into central Europe and produced hybrids where their ranges overlapped. What allowed the hybrid population to become isolated?',
+      'It was restricted to higher mountain habitats.',
+      ['Both parental subspecies stopped reproducing.', 'The populations had always occupied entirely separate ranges.', 'All the hybrids were sterile.'],
+      'Hybridisation occurred in the overlap zone. The resulting population became isolated at higher elevations and formed a distinct subspecies.'),
+    truth('A geographical barrier creates a new species as soon as it separates two populations.',
+      'False', 'Separation can interrupt gene flow. If the populations regain contact while still able to interbreed successfully, geographical separation alone has not established reproductive isolation.'),
+    choose('Fertilisation occurs between individuals of two closely related species, but their hybrid offspring fail to survive. Which barrier is illustrated?',
+      'Hybrid inviability',
+      ['Hybrid sterility', 'Different breeding times', 'Different courtship behaviour'],
+      'Hybrid inviability prevents hybrids from surviving. A sterile hybrid survives but cannot reproduce.')
+  ],
+  'radiation-tasks': [
+    term('Descendants of one ancestral population colonise several habitats and diversify as they adapt to different ecological conditions. What is this pattern called?',
+      ['Adaptive radiation', 'Adaptive radiations'],
+      'In adaptive radiation, related populations spread into different habitats or ecological roles and diversify through adaptation.'),
+    choose('A growing population is approaching its habitat’s carrying capacity. Which condition would favour its spread into another habitat?',
+      'Resources are available there and competition is lower.',
+      ['The new habitat has fewer usable resources and stronger competition.', 'The original habitat has increasing resources and falling population density.', 'The new habitat has no resources the population can use.'],
+      'As resources limit growth in the original habitat, areas with available resources and less competition can provide opportunities for expansion.'),
+    sequence('Arrange the stages in the diversification of Darwin’s finches.', [
+      'A small group of ancestral seed-eating birds from mainland South America reaches the Galápagos Islands.',
+      'Descendant populations spread into island habitats with different food resources.',
+      'Over generations, populations adapt to different feeding conditions and diversify into species.'
+    ], 'A founding population reached the islands. Its descendants spread and adapted to different local conditions, including different food resources.'),
+    choose('Different ground finch species eat seeds of different sizes. Which feature would you compare first to investigate their adaptations to feeding?',
+      'Beak shape and size',
+      ['Tail length and shape', 'Wing length and shape', 'Plumage colour and pattern'],
+      'The most conspicuous feeding-related difference among Darwin’s finches is the shape and size of their beaks.'),
+    choose('How does a woodpecker finch retrieve insect larvae from a crevice in wood?',
+      'It uses a cactus spine as a tool.',
+      ['It draws them out with a long tongue like a woodpecker’s.', 'It crushes the entire piece of wood with a thick seed-cracking beak.', 'It makes the larvae leave by covering the crevice with leaves.'],
+      'The woodpecker finch has a straight, stiff beak and can use a cactus spine to extract prey that it cannot reach with its beak.')
+  ],
+  'patterns-tasks': [
+    choose('A cat’s foreleg and a bat’s wing contain the same basic arrangement of bones. What best explains this observation?',
+      'Both structures are modifications of an ancestral limb.',
+      ['Flying and walking place identical demands on the forelimb.', 'The two structures evolved independently from completely different limb plans.', 'The two species have lived in the same habitat throughout their evolution.'],
+      'The shared anatomical plan reflects common ancestry. Differences in the details reflect adaptation to walking and flight.'),
+    match('Identify the pattern illustrated by each comparison.', [
+      ['A bat’s wing and a cat’s foreleg have a shared bone arrangement but are adapted to different functions.', 'Divergence'],
+      ['A marsupial mole and a placental mole separately acquired similar features for a burrowing way of life.', 'Convergence'],
+      ['Australian marsupials diversified into several ecological roles, including grazing, predation and underground insect feeding.', 'Adaptive radiation']
+    ], ['Environmental modification'], 'Divergence produces differences among related lineages. Convergence produces independently evolved similarities under similar conditions. Adaptive radiation involves diversification into multiple ecological roles.'),
+    term('Members of two distantly related mammal lineages independently evolve similar features for digging underground. Name the evolutionary process illustrated.',
+      ['Convergence', 'Convergent evolution', 'Evolutionary convergence', 'Convergent adaptation'],
+      'Similar underground conditions can favour similar features in lineages with different evolutionary histories.'),
+    choose('Why is a similar body shape in marsupial and placental moles insufficient evidence that they are closely related?',
+      'Similar ecological conditions can favour similar features in separate lineages.',
+      ['Body shape cannot evolve after lineages separate.', 'Structural similarities always arise from differences in feeding.', 'Only individuals of the same species can have similar body shapes.'],
+      'Similar burrowing conditions can produce resemblance through convergence. Ancestry requires evidence beyond the superficial similarity.'),
+    choose('Darwin’s finch species descended from a shared ancestor and differ in beak form. How does this contrast with the resemblance between marsupial and placental moles?',
+      'The finch comparison shows divergence, whereas the mole comparison shows convergence.',
+      ['The finch comparison shows convergence, whereas the mole comparison shows divergence.', 'Both comparisons show convergence.', 'Both comparisons show divergence.'],
+      'Related finch lineages became more different as they adapted to different diets. The two mole lineages independently became more similar as they adapted to similar ecological conditions.')
+  ]
+};
+
+const form = document.querySelector('#worksheet');
+const status = document.querySelector('#status');
+const solutionsButton = document.querySelector('#solutions');
+const review = document.querySelector('#review');
+const tasks = [];
+
+function element(tag, text, properties = {}) {
+  const node = document.createElement(tag);
+  Object.assign(node, properties);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function shuffle(values) {
+  const copy = [...values];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function normalise(value) {
+  return value.normalize('NFKC').toLocaleLowerCase('en-GB')
+    .replace(/[\p{P}\p{Z}\s]+/gu, ' ').trim().replace(/^(?:an?|the) /, '');
+}
+
+function renderQuestion(task, number) {
+  const id = 'question-' + number;
+  const fieldset = element('fieldset', undefined, {className: 'q', id, tabIndex: -1});
+  const legend = element('legend');
+  legend.append(element('span', number + '.', {className: 'num'}), task.prompt);
+  const controls = element('div', undefined, {className: 'controls'});
+  const feedback = element('p', undefined, {className: 'feedback', id: id + '-feedback', hidden: true});
+  const solution = element('p', undefined, {className: 'solution', id: id + '-solution', hidden: true});
+  fieldset.append(legend, controls, feedback, solution);
+  fieldset.setAttribute('aria-describedby', feedback.id + ' ' + solution.id);
+  let rows = [], read, answer, modelAnswer;
+
+  if (task.type === 'choice') {
+    const options = task.fixed ? task.options : shuffle(task.options);
+    for (const option of options) {
+      const label = element('label', undefined, {className: 'answer-label'});
+      label.append(element('input', undefined, {type: 'radio', name: id, value: option}), element('span', option));
+      controls.append(label);
+    }
+    read = () => [controls.querySelector(':checked')?.value ?? ''];
+    answer = [task.correct];
+    modelAnswer = task.correct;
+  } else if (task.type === 'term') {
+    const input = element('input', undefined, {type: 'text', autocomplete: 'off', spellcheck: false, placeholder: 'Enter the biological term'});
+    legend.id = id + '-label';
+    input.setAttribute('aria-labelledby', legend.id);
+    controls.append(input);
+    read = () => [input.value];
+    answer = [task.answers[0]];
+    modelAnswer = answer[0];
+  } else {
+    let options;
+    if (task.type === 'sequence') {
+      const steps = shuffle(task.steps);
+      if (steps.every((step, index) => step === task.steps[index])) steps.push(steps.shift());
+      const letters = steps.map((_, index) => String.fromCharCode(65 + index));
+      const list = element('ol', undefined, {className: 'sequence-list', type: 'A'});
+      list.append(...steps.map(step => element('li', step)));
+      controls.append(list, element('p', 'Choose one letter for each position.', {className: 'hint'}));
+      options = letters;
+      answer = task.steps.map(step => letters[steps.indexOf(step)]);
+      rows = answer.map((value, index) => ['Position ' + (index + 1), value]);
+      modelAnswer = answer.join(' → ');
+    } else {
+      rows = task.pairs;
+      answer = rows.map(pair => pair[1]);
+      options = shuffle([...new Set([...answer, ...task.distractors])]);
+      modelAnswer = answer.map((value, index) => (index + 1) + '. ' + value).join(' · ');
+    }
+    const selects = rows.map(([labelText], index) => {
+      const rowId = id + '-part-' + index;
+      const row = element('div', undefined, {className: 'subrow'});
+      const label = element('label', task.type === 'match' ? (index + 1) + '. ' + labelText : labelText, {htmlFor: rowId});
+      const select = element('select', undefined, {id: rowId});
+      select.append(element('option', 'Choose…', {value: ''}));
+      select.append(...options.map(option => element('option', option, {value: option})));
+      row.append(label, select);
+      controls.append(row);
+      return select;
+    });
+    read = () => selects.map(select => select.value);
+  }
+
+  solution.append(element('strong', 'Solution. '), modelAnswer, element('br'), task.explanation);
+  const correct = (value, index) => task.type === 'term'
+    ? task.answers.some(accepted => normalise(value) === normalise(accepted))
+    : value === answer[index];
+  return {fieldset, feedback, solution, read, correct, controls};
+}
+
+for (const [id, questions] of Object.entries(groups)) {
+  const container = document.getElementById(id);
+  for (const question of questions) {
+    const rendered = renderQuestion(question, tasks.length + 1);
+    tasks.push(rendered);
+    container.append(rendered.fieldset);
+  }
+}
+form.hidden = false;
+
+function readAnswers(task) {
+  return task.read().map(value => value.trim());
+}
+
+function updateProgress() {
+  const attempted = tasks.filter(task => readAnswers(task).some(Boolean)).length;
+  status.textContent = attempted + ' of ' + tasks.length + ' items started';
+  review.hidden = true;
+}
+
+function clearMark(task) {
+  task.feedback.hidden = true;
+  for (const control of task.controls.querySelectorAll('[data-result]')) {
+    delete control.dataset.result;
+  }
+}
+
+form.addEventListener('input', event => {
+  const fieldset = event.target.closest('fieldset');
+  if (!fieldset) return;
+  const task = tasks.find(item => item.fieldset === fieldset);
+  clearMark(task);
+  updateProgress();
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  let score = 0;
+  let incomplete = 0;
+  let firstMissed;
+  for (const task of tasks) {
+    const values = readAnswers(task);
+    const allAnswered = values.every(Boolean);
+    const results = values.map(task.correct);
+    const allCorrect = results.every(Boolean);
+    if (allCorrect) score++;
+    else firstMissed ??= task;
+    if (!allAnswered) incomplete++;
+    const result = allCorrect ? 'right' : allAnswered ? 'wrong' : 'blank';
+    const correctParts = results.filter(Boolean).length;
+    let message = allCorrect ? 'Correct.' : allAnswered ? 'Incorrect. Try again or open the solution.' : 'Incomplete. Fill in the remaining answer(s).';
+    if (!allCorrect && values.length > 1) message += ' ' + correctParts + ' of ' + values.length + ' parts correct.';
+    task.feedback.textContent = message;
+    task.feedback.dataset.result = result;
+    task.feedback.hidden = false;
+    task.controls.querySelectorAll('select, input[type="text"]').forEach((control, index) => {
+      if (values[index]) control.dataset.result = results[index] ? 'right' : 'wrong';
+    });
+  }
+  const percent = Math.round(100 * score / tasks.length);
+  status.textContent = 'Score: ' + score + ' / ' + tasks.length + ' (' + percent + '%)' +
+    (incomplete ? ' · ' + incomplete + ' incomplete' : '');
+  review.hidden = !firstMissed;
+  if (firstMissed) review.href = '#' + firstMissed.fieldset.id;
+});
+
+review.addEventListener('click', () => {
+  document.getElementById(review.hash.slice(1))?.focus({preventScroll: true});
+});
+
+function showSolutions(show) {
+  solutionsButton.textContent = show ? 'Hide solutions' : 'Show solutions';
+  solutionsButton.setAttribute('aria-pressed', String(show));
+  for (const task of tasks) task.solution.hidden = !show;
+}
+
+solutionsButton.addEventListener('click', () => {
+  showSolutions(solutionsButton.getAttribute('aria-pressed') !== 'true');
+});
+
+document.querySelector('#restart').addEventListener('click', () => {
+  form.reset();
+  showSolutions(false);
+  for (const task of tasks) clearMark(task);
+  updateProgress();
+  tasks[0].fieldset.focus();
+});
+
+updateProgress();
+</script>
+</body>
+</html>
